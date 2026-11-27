@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>certifiedNova - Exam Certification Platform</title>
+  <meta name="description" content="Ace your certification exams with certifiedNova. Expert-led courses for AWS, CompTIA, PMP, Microsoft Azure and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ---- HERO ---- */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1a56db 60%, #3b82f6 100%);
+      color: #fff;
+      padding: 64px 0 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-inner { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; position: relative; }
+    @media (min-width: 768px) { .hero-inner { grid-template-columns: 1fr 1fr; } }
+    .hero-title { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
+    .hero-title span { color: #fbbf24; }
+    .hero-sub { font-size: 1.1rem; opacity: 0.88; margin-bottom: 24px; line-height: 1.65; max-width: 500px; }
+    .hero-search {
+      display: flex;
+      gap: 8px;
+      background: #fff;
+      padding: 6px;
+      border-radius: 10px;
+      max-width: 480px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .hero-search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: transparent;
+      min-width: 0;
+    }
+    .hero-search button {
+      background: var(--orange);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .hero-search button:hover { background: #e85d2a; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+    .hero-visual {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .cert-card {
+      background: rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .cert-icon { font-size: 2rem; }
+    .cert-info { flex: 1; }
+    .cert-name { font-weight: 700; font-size: 0.9rem; }
+    .cert-pass { font-size: 0.78rem; opacity: 0.75; }
+    .cert-badge { background: #0e9f6e; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
+    .hero-stats { display: flex; gap: 24px; padding: 28px 0 32px; flex-wrap: wrap; }
+    .stat-item { text-align: center; }
+    .stat-num { font-size: 1.6rem; font-weight: 800; color: #fbbf24; }
+    .stat-label { font-size: 0.8rem; opacity: 0.75; margin-top: 2px; }
+    .stat-divider { width: 1px; background: rgba(255,255,255,0.2); align-self: stretch; }
+
+    /* ---- FEATURES ---- */
+    .features { background: var(--white); }
+    .feature-card { text-align: center; padding: 32px 24px; }
+    .feature-icon { font-size: 2.8rem; margin-bottom: 16px; display: block; }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .feature-card p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.6; }
+
+    /* ---- POPULAR COURSES ---- */
+    .courses-section { background: var(--bg); }
+
+    /* ---- TESTIMONIALS ---- */
+    .testimonials-section { background: var(--white); }
+    .testimonial-card { padding: 28px; }
+    .testimonial-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 14px; }
+    .testimonial-text { font-size: 0.95rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; color: #fff; flex-shrink: 0; }
+    .author-name { font-weight: 700; font-size: 0.9rem; }
+    .author-role { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ---- CTA BANNER ---- */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+      color: #fff;
+      padding: 56px 0;
+      text-align: center;
+    }
+    .cta-banner h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 10px; }
+    .cta-banner p { opacity: 0.88; margin-bottom: 28px; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="siteHeader">
+  <nav class="container nav-wrapper">
+    <a href="index.html" class="nav-logo">certifiedNova 🎓</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" class="btn-nav">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="section-label" style="margin-bottom:16px;">🏆 Trusted by 10,000+ Students</div>
+        <h1 class="hero-title">Ace Your <span>Certification</span> Exam with Confidence</h1>
+        <p class="hero-sub">Expert-led courses, real practice tests, and study materials designed to help you pass on the first attempt.</p>
+        <form action="courses.html" method="get" class="hero-search" role="search">
+          <input type="search" name="q" placeholder="🔍 Search courses (e.g. AWS, PMP, Security+)..." aria-label="Search certification courses">
+          <button type="submit">Search</button>
+        </form>
+        <div class="hero-btns">
+          <a href="courses.html" class="btn-primary">Browse Courses 📚</a>
+          <a href="courses.html" class="btn-outline">Try Free Preview →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num"><span data-target="10000" data-suffix="+">0+</span></div>
+            <div class="stat-label">Students</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-num"><span data-target="200" data-suffix="+">0+</span></div>
+            <div class="stat-label">Courses</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-num">95%</div>
+            <div class="stat-label">Pass Rate</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-num"><span data-target="50" data-suffix="+">0+</span></div>
+            <div class="stat-label">Certifications</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div style="font-size:0.8rem;opacity:0.7;margin-bottom:4px;">🎯 Top Certifications</div>
+        <div class="cert-card">
+          <div class="cert-icon">☁️</div>
+          <div class="cert-info">
+            <div class="cert-name">AWS Solutions Architect</div>
+            <div class="cert-pass">1,250 students enrolled</div>
+          </div>
+          <div class="cert-badge">4.8★</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🔒</div>
+          <div class="cert-info">
+            <div class="cert-name">CompTIA Security+</div>
+            <div class="cert-pass">980 students enrolled</div>
+          </div>
+          <div class="cert-badge">4.7★</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">📋</div>
+          <div class="cert-info">
+            <div class="cert-name">PMP Certification</div>
+            <div class="cert-pass">2,100 students enrolled</div>
+          </div>
+          <div class="cert-badge">4.9★</div>
+        </div>
+        <div style="text-align:center;opacity:0.6;font-size:0.82rem;padding-top:4px;">+ 197 more certifications →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features section-padding">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Why certifiedNova</div>
+      <h2 class="section-title">Everything You Need to Get Certified</h2>
+      <p class="section-subtitle">We provide all the tools and resources to make your certification journey smooth and successful.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card feature-card anim anim-delay-1">
+        <span class="feature-icon">👨‍🏫</span>
+        <h3>Expert Instructors</h3>
+        <p>Learn from certified professionals with years of real-world experience and a passion for teaching.</p>
+      </div>
+      <div class="card feature-card anim anim-delay-2">
+        <span class="feature-icon">📝</span>
+        <h3>Practice Tests</h3>
+        <p>Hundreds of exam-style questions with detailed explanations. Simulate the real exam environment.</p>
+      </div>
+      <div class="card feature-card anim anim-delay-3">
+        <span class="feature-icon">📚</span>
+        <h3>Study Materials</h3>
+        <p>Comprehensive notes, cheat sheets, flashcards, and video lessons — all in one place.</p>
+      </div>
+      <div class="card feature-card anim anim-delay-1">
+        <span class="feature-icon">📱</span>
+        <h3>Learn Anywhere</h3>
+        <p>Access your courses on any device — mobile, tablet, or desktop. Study at your own pace.</p>
+      </div>
+      <div class="card feature-card anim anim-delay-2">
+        <span class="feature-icon">🏆</span>
+        <h3>Verified Certificate</h3>
+        <p>Earn a shareable digital certificate upon course completion. Add it to your LinkedIn profile.</p>
+      </div>
+      <div class="card feature-card anim anim-delay-3">
+        <span class="feature-icon">🤝</span>
+        <h3>Community Support</h3>
+        <p>Join a community of learners. Ask questions, share tips, and grow together with peers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR COURSES -->
+<section class="courses-section section-padding">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Top Rated</div>
+      <h2 class="section-title">Popular Courses</h2>
+      <p class="section-subtitle">Hand-picked certification courses loved by thousands of students.</p>
+    </div>
+    <div class="grid-3" id="homeCoursesGrid">
+
+      <!-- Course 1 -->
+      <div class="course-card anim anim-delay-1">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#f97316,#fb923c);">
+          ☁️ <span class="badge badge-orange cat-badge">Cloud</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">AWS Solutions Architect Associate</div>
+          <div class="course-instructor">👤 Rahul Sharma</div>
+          <div class="course-meta">
+            <span class="course-stars">★★★★★ 4.8</span>
+            <span>• 1,250 students</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">45 lessons &nbsp;·&nbsp; 12 hrs &nbsp;·&nbsp; <span class="badge badge-green">Beginner</span></div>
+        </div>
+        <div class="course-footer">
+          <div><span class="course-price">₹2,999</span><span class="course-price-orig">₹5,999</span></div>
+          <a href="course-detail.html" class="btn-secondary" style="padding:7px 16px;font-size:0.82rem;">View Course</a>
+        </div>
+      </div>
+
+      <!-- Course 2 -->
+      <div class="course-card anim anim-delay-2">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#ef4444,#f87171);">
+          🔒 <span class="badge badge-orange cat-badge">Cybersecurity</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">CompTIA Security+ SY0-701</div>
+          <div class="course-instructor">👤 Priya Nair</div>
+          <div class="course-meta">
+            <span class="course-stars">★★★★★ 4.7</span>
+            <span>• 980 students</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">38 lessons &nbsp;·&nbsp; 10 hrs &nbsp;·&nbsp; <span class="badge badge-blue">Intermediate</span></div>
+        </div>
+        <div class="course-footer">
+          <div><span class="course-price">₹3,499</span><span class="course-price-orig">₹6,999</span></div>
+          <a href="course-detail.html" class="btn-secondary" style="padding:7px 16px;font-size:0.82rem;">View Course</a>
+        </div>
+      </div>
+
+      <!-- Course 3 -->
+      <div class="course-card anim anim-delay-3">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa);">
+          📋 <span class="badge badge-blue cat-badge">Project Mgmt</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">PMP Certification Prep Course</div>
+          <div class="course-instructor">👤 Amit Desai</div>
+          <div class="course-meta">
+            <span class="course-stars">★★★★★ 4.9</span>
+            <span>• 2,100 students</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">60 lessons &nbsp;·&nbsp; 15 hrs &nbsp;·&nbsp; <span class="badge badge-orange">Advanced</span></div>
+        </div>
+        <div class="course-footer">
+          <div><span class="course-price">₹4,999</span><span class="course-price-orig">₹9,999</span></div>
+          <a href="course-detail.html" class="btn-secondary" style="padding:7px 16px;font-size:0.82rem;">View Course</a>
+        </div>
+      </div>
+
+      <!-- Course 4 -->
+      <div class="course-card anim anim-delay-1">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8);">
+          🌐 <span class="badge badge-blue cat-badge">Cloud</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Google Cloud Professional Data Engineer</div>
+          <div class="course-instructor">👤 Sneha Kapoor</div>
+          <div class="course-meta">
+            <span class="course-stars">★★★★★ 4.6</span>
+            <span>• 756 students</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">42 lessons &nbsp;·&nbsp; 11 hrs &nbsp;·&nbsp; <span class="badge badge-blue">Intermediate</span></div>
+        </div>
+        <div class="course-footer">
+          <div><span class="course-price">₹2,799</span><span class="course-price-orig">₹5,599</span></div>
+          <a href="course-detail.html" class="btn-secondary" style="padding:7px 16px;font-size:0.82rem;">View Course</a>
+        </div>
+      </div>
+
+      <!-- Course 5 -->
+      <div class="course-card anim anim-delay-2">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#06b6d4,#67e8f9);">
+          🪟 <span class="badge badge-blue cat-badge">Cloud</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Microsoft Azure Fundamentals AZ-900</div>
+          <div class="course-instructor">👤 Vikram Singh</div>
+          <div class="course-meta">
+            <span class="course-stars">★★★★★ 4.8</span>
+            <span>• 3,200 students</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">30 lessons &nbsp;·&nbsp; 8 hrs &nbsp;·&nbsp; <span class="badge badge-green">Beginner</span></div>
+        </div>
+        <div class="course-footer">
+          <div><span class="course-price">₹1,999</span><span class="course-price-orig">₹3,999</span></div>
+          <a href="course-detail.html" class="btn-secondary" style="padding:7px 16px;font-size:0.82rem;">View Course</a>
+        </div>
+      </div>
+
+      <!-- Course 6 -->
+      <div class="course-card anim anim-delay-3">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#059669,#34d399);">
+          🛡️ <span class="badge badge-green cat-badge">Cybersecurity</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">CISSP Certification Complete Guide</div>
+          <div class="course-instructor">👤 Meera Joshi</div>
+          <div class="course-meta">
+            <span class="course-stars">★★★★★ 4.9</span>
+            <span>• 445 students</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">72 lessons &nbsp;·&nbsp; 18 hrs &nbsp;·&nbsp; <span class="badge badge-orange">Advanced</span></div>
+        </div>
+        <div class="course-footer">
+          <div><span class="course-price">₹5,999</span><span class="course-price-orig">₹11,999</span></div>
+          <a href="course-detail.html" class="btn-secondary" style="padding:7px 16px;font-size:0.82rem;">View Course</a>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="courses.html" class="btn-secondary">View All Courses →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section section-padding">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Student Stories</div>
+      <h2 class="section-title">What Our Students Say</h2>
+      <p class="section-subtitle">Thousands of students have transformed their careers with certifiedNova.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card testimonial-card anim anim-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I passed my AWS Solutions Architect exam on the first try! The practice tests were extremely close to the real exam. certifiedNova is worth every rupee."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#1a56db,#3b82f6);">AR</div>
+          <div>
+            <div class="author-name">Arjun Reddy</div>
+            <div class="author-role">Cloud Engineer, Infosys</div>
+          </div>
+        </div>
+      </div>
+      <div class="card testimonial-card anim anim-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The PMP course content was incredibly well-structured. The instructor breaks down complex concepts into simple, understandable lessons. Highly recommended!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa);">SM</div>
+          <div>
+            <div class="author-name">Sunita Mehta</div>
+            <div class="author-role">Project Manager, TCS</div>
+          </div>
+        </div>
+      </div>
+      <div class="card testimonial-card anim anim-delay-3">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Got my CompTIA Security+ in 3 weeks of studying with certifiedNova. The community forum helped me clear all my doubts. Amazing platform!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#0e9f6e,#34d399);">KP</div>
+          <div>
+            <div class="author-name">Karthik Pillai</div>
+            <div class="author-role">Security Analyst, Wipro</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>🚀 Ready to Get Certified?</h2>
+    <p>Join 10,000+ students already on their path to certification success.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="courses.html" class="btn-primary">Browse All Courses</a>
+      <a href="contact.html" class="btn-outline">Talk to an Advisor</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">certifiedNova 🎓</div>
+      <p>Your trusted platform for exam certification preparation. Expert courses, real practice tests, guaranteed results.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="courses.html">All Courses</a></li>
+        <li><a href="courses.html">Cloud Computing</a></li>
+        <li><a href="courses.html">Cybersecurity</a></li>
+        <li><a href="courses.html">Project Management</a></li>
+        <li><a href="courses.html">Data Science</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>📧 hello@certifiedNova.in</li>
+        <li>📞 +91 98765 43210</li>
+        <li>🏢 Mumbai, Maharashtra</li>
+        <li>🕐 Mon–Sat 9AM–6PM</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2024 certifiedNova. All rights reserved. | Made with ❤️ in India</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

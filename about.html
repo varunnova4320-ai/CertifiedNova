@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - certifiedNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── About Hero ── */
+    .about-hero {
+      background: linear-gradient(135deg, #1a56db 0%, #1e40af 60%, #0e9f6e 100%);
+      color: #fff;
+      padding: 100px 0 80px;
+      text-align: center;
+    }
+    .about-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; margin-bottom: 1rem; }
+    .about-hero p  { font-size: 1.15rem; opacity: .88; max-width: 640px; margin: 0 auto; }
+
+    /* ── Mission ── */
+    .mission-section { padding: 80px 0; background: #fff; }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    @media(max-width:768px){ .mission-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+    .mission-art {
+      position: relative; height: 380px; border-radius: 20px;
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .mission-art::before {
+      content: '🎓';
+      font-size: 7rem;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      opacity: .25;
+    }
+    .mission-art .art-circle {
+      width: 180px; height: 180px; border-radius: 50%;
+      background: linear-gradient(135deg, #1a56db, #0e9f6e);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 1.1rem; text-align: center; padding: 1rem;
+      box-shadow: 0 20px 60px rgba(26,86,219,.35);
+      z-index: 1;
+    }
+    .mission-art .art-circle span { font-size: 2.5rem; margin-bottom: .3rem; }
+
+    .mission-text h2 { font-size: 2rem; font-weight: 800; color: #1e293b; margin-bottom: 1rem; }
+    .mission-text p  { color: #64748b; line-height: 1.8; margin-bottom: 1.5rem; }
+
+    .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 1.5rem; }
+    @media(max-width:500px){ .values-grid { grid-template-columns: 1fr; } }
+    .value-card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 1.2rem 1rem; text-align: center;
+    }
+    .value-card .v-icon { font-size: 2rem; margin-bottom: .5rem; }
+    .value-card h4 { font-size: .95rem; font-weight: 700; color: #1e293b; margin-bottom: .3rem; }
+    .value-card p  { font-size: .82rem; color: #64748b; line-height: 1.5; }
+
+    /* ── Stats ── */
+    .stats-section {
+      background: linear-gradient(135deg, #1a56db 0%, #1e40af 100%);
+      padding: 70px 0;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+    @media(max-width:900px){ .stats-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:500px){ .stats-grid { grid-template-columns: 1fr; } }
+    .stat-card {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 16px; padding: 2rem 1.5rem; text-align: center; color: #fff;
+      transition: transform .3s;
+    }
+    .stat-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.18); }
+    .stat-card .stat-num { font-size: 2.4rem; font-weight: 800; margin-bottom: .4rem; }
+    .stat-card .stat-label { font-size: .95rem; opacity: .85; }
+
+    /* ── Team ── */
+    .team-section { padding: 80px 0; background: #f8fafc; }
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-header h2 { font-size: 2rem; font-weight: 800; color: #1e293b; }
+    .section-header p  { color: #64748b; margin-top: .5rem; font-size: 1.05rem; }
+
+    .team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+    @media(max-width:1024px){ .team-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:580px) { .team-grid { grid-template-columns: 1fr; } }
+
+    .team-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 2rem 1.5rem; text-align: center;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,86,219,.12); }
+
+    .avatar {
+      width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; font-weight: 800; color: #fff;
+    }
+    .avatar-pp { background: linear-gradient(135deg, #1a56db, #7c3aed); }
+    .avatar-rs { background: linear-gradient(135deg, #0e9f6e, #1a56db); }
+    .avatar-ng { background: linear-gradient(135deg, #ff6b35, #f59e0b); }
+    .avatar-ak { background: linear-gradient(135deg, #7c3aed, #0e9f6e); }
+
+    .team-card h3 { font-size: 1.1rem; font-weight: 700; color: #1e293b; margin-bottom: .3rem; }
+    .team-card .role { font-size: .9rem; color: #1a56db; font-weight: 600; margin-bottom: .8rem; }
+    .team-card p { font-size: .88rem; color: #64748b; line-height: 1.6; }
+
+    /* ── Why Choose Us ── */
+    .why-section { padding: 80px 0; background: #fff; }
+    .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    @media(max-width:900px){ .features-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:580px){ .features-grid { grid-template-columns: 1fr; } }
+
+    .feature-tile {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 2rem 1.5rem; transition: transform .3s, box-shadow .3s, background .3s;
+    }
+    .feature-tile:hover {
+      transform: translateY(-5px); background: #fff;
+      box-shadow: 0 16px 40px rgba(26,86,219,.1);
+      border-color: #bfdbfe;
+    }
+    .feature-tile .ft-icon { font-size: 2.4rem; margin-bottom: 1rem; }
+    .feature-tile h3 { font-size: 1.05rem; font-weight: 700; color: #1e293b; margin-bottom: .5rem; }
+    .feature-tile p  { font-size: .88rem; color: #64748b; line-height: 1.6; }
+
+    /* ── Partners ── */
+    .partners-section { padding: 70px 0; background: #f8fafc; }
+    .partners-grid {
+      display: grid; grid-template-columns: repeat(6,1fr); gap: 16px; margin-top: 2.5rem;
+    }
+    @media(max-width:900px){ .partners-grid { grid-template-columns: repeat(3,1fr); } }
+    @media(max-width:500px){ .partners-grid { grid-template-columns: repeat(2,1fr); } }
+
+    .partner-badge {
+      background: #fff; border: 2px solid #e2e8f0; border-radius: 12px;
+      padding: 1.4rem 1rem; text-align: center; font-weight: 700; font-size: .95rem;
+      color: #1e293b; transition: border-color .3s, box-shadow .3s, transform .3s;
+      cursor: default;
+    }
+    .partner-badge:hover {
+      border-color: #1a56db; box-shadow: 0 8px 24px rgba(26,86,219,.12);
+      transform: translateY(-3px); color: #1a56db;
+    }
+    .partner-badge .p-icon { font-size: 1.8rem; display: block; margin-bottom: .4rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header" id="siteHeader">
+    <nav class="container nav-wrapper">
+      <a href="index.html" class="nav-logo">certifiedNova 🎓</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html" class="btn-nav">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ── HERO ── -->
+    <section class="about-hero">
+      <div class="container">
+        <h1>About certifiedNova</h1>
+        <p>We are on a mission to make world-class certification preparation accessible to every learner — from first-time students to seasoned professionals.</p>
+      </div>
+    </section>
+
+    <!-- ── MISSION ── -->
+    <section class="mission-section">
+      <div class="container">
+        <div class="mission-grid">
+          <!-- Visual art -->
+          <div class="mission-art">
+            <div class="art-circle">
+              <span>🎯</span>
+              Our Mission
+            </div>
+          </div>
+          <!-- Text -->
+          <div class="mission-text">
+            <h2>Why We Built certifiedNova</h2>
+            <p>In 2020, our founders noticed a gap: quality certification prep was expensive, scattered, and hard to trust. They set out to change that by building a single, cohesive platform where learners get structured paths, real exam simulations, and expert guidance — all at an affordable price.</p>
+            <p>Today, certifiedNova serves over <strong>10,000 students</strong> across India and beyond, helping them earn credentials that open real career doors.</p>
+
+            <div class="values-grid">
+              <div class="value-card">
+                <div class="v-icon">🏆</div>
+                <h4>Excellence</h4>
+                <p>Industry-vetted content updated with every exam revision.</p>
+              </div>
+              <div class="value-card">
+                <div class="v-icon">💡</div>
+                <h4>Innovation</h4>
+                <p>Adaptive practice tests that learn where you need help.</p>
+              </div>
+              <div class="value-card">
+                <div class="v-icon">🌍</div>
+                <h4>Accessibility</h4>
+                <p>Affordable pricing and mobile-first design for everyone.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STATS ── -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card animate-on-scroll">
+            <div class="stat-num" data-counter="10000">0</div>
+            <div class="stat-label">Students Enrolled</div>
+          </div>
+          <div class="stat-card animate-on-scroll">
+            <div class="stat-num" data-counter="200">0</div>
+            <div class="stat-label">Courses Available</div>
+          </div>
+          <div class="stat-card animate-on-scroll">
+            <div class="stat-num">95%</div>
+            <div class="stat-label">Pass Rate</div>
+          </div>
+          <div class="stat-card animate-on-scroll">
+            <div class="stat-num" data-counter="50">0</div>
+            <div class="stat-label">Partner Companies</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TEAM ── -->
+    <section class="team-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Meet Our Team</h2>
+          <p>The passionate people behind certifiedNova's success</p>
+        </div>
+        <div class="team-grid">
+
+          <div class="team-card animate-on-scroll">
+            <div class="avatar avatar-pp">PP</div>
+            <h3>Priya Patel</h3>
+            <div class="role">CEO &amp; Founder</div>
+            <p>Ex-Google Engineer certified in 20+ industry exams. Priya's vision shapes every learning path on the platform.</p>
+          </div>
+
+          <div class="team-card animate-on-scroll">
+            <div class="avatar avatar-rs">RS</div>
+            <h3>Rahul Sharma</h3>
+            <div class="role">Head of Content</div>
+            <p>Ex-AWS instructor with 10+ years of teaching experience. Rahul ensures every course is accurate and exam-ready.</p>
+          </div>
+
+          <div class="team-card animate-on-scroll">
+            <div class="avatar avatar-ng">NG</div>
+            <h3>Neha Gupta</h3>
+            <div class="role">Head of Technology</div>
+            <p>Full-stack developer and EdTech specialist building the adaptive engine that powers our practice tests.</p>
+          </div>
+
+          <div class="team-card animate-on-scroll">
+            <div class="avatar avatar-ak">AK</div>
+            <h3>Amit Kumar</h3>
+            <div class="role">Student Success Lead</div>
+            <p>Career coach and mentor who has helped 5,000+ students land jobs after earning their certifications.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHY CHOOSE US ── -->
+    <section class="why-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Choose certifiedNova?</h2>
+          <p>Everything you need to pass your certification exam — in one place</p>
+        </div>
+        <div class="features-grid">
+
+          <div class="feature-tile animate-on-scroll">
+            <div class="ft-icon">📚</div>
+            <h3>Expert Content</h3>
+            <p>All material is authored and reviewed by certified professionals with real-world experience in their domains.</p>
+          </div>
+
+          <div class="feature-tile animate-on-scroll">
+            <div class="ft-icon">💰</div>
+            <h3>Affordable Pricing</h3>
+            <p>Premium prep at a fraction of competitor costs. EMI options available. No hidden fees.</p>
+          </div>
+
+          <div class="feature-tile animate-on-scroll">
+            <div class="ft-icon">📝</div>
+            <h3>Practice Tests</h3>
+            <p>Hundreds of realistic exam-style questions with detailed explanations and timed mock exams.</p>
+          </div>
+
+          <div class="feature-tile animate-on-scroll">
+            <div class="ft-icon">🤝</div>
+            <h3>Community Support</h3>
+            <p>Active discussion forums, weekly live Q&amp;As, and a dedicated student Slack workspace.</p>
+          </div>
+
+          <div class="feature-tile animate-on-scroll">
+            <div class="ft-icon">💼</div>
+            <h3>Job Assistance</h3>
+            <p>Resume reviews, mock interviews, and recruiter referrals to certified graduates.</p>
+          </div>
+
+          <div class="feature-tile animate-on-scroll">
+            <div class="ft-icon">🏅</div>
+            <h3>Certificate Recognition</h3>
+            <p>Our completion certificates are recognized by 50+ hiring partners across India and globally.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PARTNERS ── -->
+    <section class="partners-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Certification Partners</h2>
+          <p>We prepare you for the world's most respected credentials</p>
+        </div>
+        <div class="partners-grid">
+          <div class="partner-badge">
+            <span class="p-icon">☁️</span>AWS
+          </div>
+          <div class="partner-badge">
+            <span class="p-icon">🪟</span>Microsoft
+          </div>
+          <div class="partner-badge">
+            <span class="p-icon">🔒</span>CompTIA
+          </div>
+          <div class="partner-badge">
+            <span class="p-icon">📋</span>PMI
+          </div>
+          <div class="partner-badge">
+            <span class="p-icon">🌐</span>Google Cloud
+          </div>
+          <div class="partner-badge">
+            <span class="p-icon">🛡️</span>(ISC)²
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">certifiedNova 🎓</div>
+        <p>Your trusted platform for exam certification preparation.</p>
+      </div>
+      <div class="footer-col"><h4>Courses</h4><ul><li><a href="courses.html">All Courses</a></li><li><a href="courses.html">Cloud Computing</a></li><li><a href="courses.html">Cybersecurity</a></li><li><a href="courses.html">Project Management</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li>📧 hello@certifiedNova.in</li><li>📞 +91 98765 43210</li><li>🏢 Mumbai, India</li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2024 certifiedNova. All rights reserved.</p></div></div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - certifiedNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 768px) { .contact-grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .contact-card { padding: 32px; }
+    .info-card { padding: 20px; display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+    .info-icon { font-size: 1.6rem; background: var(--primary-light); width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .info-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+    .info-card p { font-size: 0.88rem; color: var(--text-muted); }
+    .map-placeholder {
+      background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 100%);
+      border: 1.5px dashed #93c5fd;
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .social-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .social-btn { padding: 8px 16px; border-radius: var(--radius-sm); background: var(--white); border: 1.5px solid var(--border); font-size: 0.85rem; font-weight: 600; color: var(--text); transition: all 0.2s; }
+    .social-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .form-msg { display: none; margin-top: 14px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--green-light); font-weight: 600; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <nav class="container nav-wrapper">
+    <a href="index.html" class="nav-logo">certifiedNova 🎓</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="login.html" class="btn-nav">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Get in Touch</h1>
+    <p>Have questions about a certification or course? We're here to help.</p>
+  </div>
+</section>
+
+<main class="section-padding" style="background:var(--bg);">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- LEFT FORM -->
+      <div class="card contact-card">
+        <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">Send Us a Message</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:24px;">Fill out the form below and our team will get back to you within 24 hours.</p>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="cName">Full Name *</label>
+            <input type="text" id="cName" class="form-control" placeholder="e.g. Rohan Verma" required>
+          </div>
+          <div class="form-group">
+            <label for="cEmail">Email Address *</label>
+            <input type="email" id="cEmail" class="form-control" placeholder="e.g. rohan@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="cPhone">Phone Number</label>
+            <input type="tel" id="cPhone" class="form-control" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label for="cSubject">Subject *</label>
+            <select id="cSubject" class="form-control" required>
+              <option value="">Select a topic</option>
+              <option value="general">General Inquiry</option>
+              <option value="course">Course Help &amp; Guidance</option>
+              <option value="tech">Technical Issue</option>
+              <option value="partner">Corporate / Partnership</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cMessage">Message *</label>
+            <textarea id="cMessage" class="form-control" placeholder="Tell us how we can help you..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Send Message 📩</button>
+          <div id="formMsg" class="form-msg"></div>
+        </form>
+      </div>
+
+      <!-- RIGHT INFO -->
+      <div>
+        <div class="card info-card">
+          <div class="info-icon">📧</div>
+          <div>
+            <h4>Email Support</h4>
+            <p>hello@certifiedNova.in</p>
+            <p>support@certifiedNova.in</p>
+          </div>
+        </div>
+        <div class="card info-card">
+          <div class="info-icon">📞</div>
+          <div>
+            <h4>Phone &amp; WhatsApp</h4>
+            <p>+91 98765 43210</p>
+            <p>Mon–Sat, 9:00 AM – 6:00 PM IST</p>
+          </div>
+        </div>
+        <div class="card info-card">
+          <div class="info-icon">🏢</div>
+          <div>
+            <h4>Office Address</h4>
+            <p>402, Tech Park, Andheri East</p>
+            <p>Mumbai, Maharashtra 400069</p>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <div style="font-size:2.2rem;margin-bottom:8px;">📍</div>
+          <div style="font-weight:700;color:var(--primary);margin-bottom:4px;">Mumbai Headquarters</div>
+          <div style="font-size:0.84rem;color:var(--text-muted);">Andheri East, Mumbai · Open for student visits</div>
+        </div>
+
+        <div class="social-row">
+          <a href="#" class="social-btn">LinkedIn</a>
+          <a href="#" class="social-btn">YouTube</a>
+          <a href="#" class="social-btn">Twitter / X</a>
+          <a href="#" class="social-btn">Instagram</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FAQ -->
+    <section style="margin-top:64px;">
+      <div class="section-header">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Quick answers to common questions from our students.</p>
+      </div>
+      <div style="max-width:780px;margin:0 auto;">
+        <div class="accordion-item">
+          <button class="accordion-btn open">What certifications do you offer? <span class="icon">+</span></button>
+          <div class="accordion-body open">We offer prep courses and practice tests for AWS, Microsoft Azure, Google Cloud, CompTIA Security+, CISSP, CEH, PMP, PRINCE2, and Data Science with Python.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn">How long does it take to complete a course? <span class="icon">+</span></button>
+          <div class="accordion-body">Most beginner courses take 2–4 weeks if you study 1 hour a day. Since you get lifetime access, you can learn completely at your own pace.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn">Do you offer refunds? <span class="icon">+</span></button>
+          <div class="accordion-body">Yes! Every course comes with a 30-day no-questions-asked money-back guarantee if you are not satisfied with the learning experience.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn">Will I get a certificate after completing the course? <span class="icon">+</span></button>
+          <div class="accordion-body">Yes, you receive a verified certifiedNova completion certificate upon finishing the lessons and passing the final practice exam, ready to share on LinkedIn.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn">How do practice tests work? <span class="icon">+</span></button>
+          <div class="accordion-body">Our practice tests simulate real exam timing and question formats. After submitting, you get a domain-by-domain score breakdown and detailed explanations for each answer.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">certifiedNova 🎓</div>
+      <p>Your trusted platform for exam certification preparation.</p>
+    </div>
+    <div class="footer-col"><h4>Courses</h4><ul><li><a href="courses.html">All Courses</a></li><li><a href="courses.html">Cloud Computing</a></li><li><a href="courses.html">Cybersecurity</a></li><li><a href="courses.html">Project Management</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li>📧 hello@certifiedNova.in</li><li>📞 +91 98765 43210</li><li>🏢 Mumbai, India</li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>© 2024 certifiedNova. All rights reserved.</p></div></div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

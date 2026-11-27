@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Courses - certifiedNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 20px 0; }
+    .filter-btn { padding: 8px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; border: 1.5px solid var(--border); background: var(--white); color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .search-wrap { margin-left: auto; }
+    .search-input { padding: 9px 16px; border: 1.5px solid var(--border); border-radius: 20px; font-size: 0.88rem; outline: none; width: 220px; transition: border-color 0.2s; }
+    .search-input:focus { border-color: var(--primary); }
+    .courses-toolbar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px; flex-wrap: wrap; gap: 10px; }
+    .courses-count { font-size: 0.88rem; color: var(--text-muted); }
+    .courses-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 640px) { .courses-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .courses-grid { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <nav class="container nav-wrapper">
+    <a href="index.html" class="nav-logo">certifiedNova 🎓</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html" class="active">Courses</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" class="btn-nav">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Explore Our Courses</h1>
+    <p>Find the perfect certification course for your career goals</p>
+  </div>
+</section>
+
+<main class="section-padding" style="background:var(--bg);">
+  <div class="container">
+
+    <!-- Filter + Search -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-cat="all">All Courses</button>
+      <button class="filter-btn" data-cat="cloud">Cloud Computing</button>
+      <button class="filter-btn" data-cat="cyber">Cybersecurity</button>
+      <button class="filter-btn" data-cat="pm">Project Management</button>
+      <button class="filter-btn" data-cat="data">Data Science</button>
+      <div class="search-wrap">
+        <input type="text" id="courseSearch" class="search-input" placeholder="🔍 Search courses...">
+      </div>
+    </div>
+
+    <div class="courses-toolbar">
+      <span class="courses-count" id="courseCount">Showing 12 of 12 courses</span>
+    </div>
+
+    <!-- Courses Grid -->
+    <div class="courses-grid">
+
+      <div class="course-card-wrap" data-cat="cloud">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#f97316,#fb923c);">☁️<span class="badge badge-orange cat-badge">Cloud</span></div>
+          <div class="course-body">
+            <div class="course-title">AWS Solutions Architect Associate</div>
+            <div class="course-instructor">👤 Rahul Sharma &nbsp;|&nbsp; <span class="badge badge-green">Beginner</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.8</span><span>· 1,250 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">45 lessons · 12 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹2,999</span><span class="course-price-orig">₹5,999</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-wrap" data-cat="cyber">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#ef4444,#f87171);">🔒<span class="badge badge-orange cat-badge">Cybersecurity</span></div>
+          <div class="course-body">
+            <div class="course-title">CompTIA Security+ SY0-701</div>
+            <div class="course-instructor">👤 Priya Nair &nbsp;|&nbsp; <span class="badge badge-blue">Intermediate</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.7</span><span>· 980 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">38 lessons · 10 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹3,499</span><span class="course-price-orig">₹6,999</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-wrap" data-cat="pm">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa);">📋<span class="badge badge-blue cat-badge">Project Mgmt</span></div>
+          <div class="course-body">
+            <div class="course-title">PMP Certification Prep Course</div>
+            <div class="course-instructor">👤 Amit Desai &nbsp;|&nbsp; <span class="badge badge-orange">Advanced</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.9</span><span>· 2,100 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">60 lessons · 15 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹4,999</span><span class="course-price-orig">₹9,999</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-wrap" data-cat="cloud">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8);">🌐<span class="badge badge-blue cat-badge">Cloud</span></div>
+          <div class="course-body">
+            <div class="course-title">Google Cloud Professional Data Engineer</div>
+            <div class="course-instructor">👤 Sneha Kapoor &nbsp;|&nbsp; <span class="badge badge-blue">Intermediate</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.6</span><span>· 756 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">42 lessons · 11 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹2,799</span><span class="course-price-orig">₹5,599</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-wrap" data-cat="cloud">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#06b6d4,#67e8f9);">🪟<span class="badge badge-blue cat-badge">Cloud</span></div>
+          <div class="course-body">
+            <div class="course-title">Microsoft Azure Fundamentals AZ-900</div>
+            <div class="course-instructor">👤 Vikram Singh &nbsp;|&nbsp; <span class="badge badge-green">Beginner</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.8</span><span>· 3,200 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">30 lessons · 8 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹1,999</span><span class="course-price-orig">₹3,999</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-wrap" data-cat="cyber">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#059669,#34d399);">🛡️<span class="badge badge-green cat-badge">Cybersecurity</span></div>
+          <div class="course-body">
+            <div class="course-title">CISSP Certification Complete Guide</div>
+            <div class="course-instructor">👤 Meera Joshi &nbsp;|&nbsp; <span class="badge badge-orange">Advanced</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.9</span><span>· 445 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">72 lessons · 18 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹5,999</span><span class="course-price-orig">₹11,999</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-wrap" data-cat="cloud">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);">⚡<span class="badge badge-orange cat-badge">Cloud</span></div>
+          <div class="course-body">
+            <div class="course-title">AWS Cloud Practitioner CLF-C02</div>
+            <div class="course-instructor">👤 Rahul Sharma &nbsp;|&nbsp; <span class="badge badge-green">Beginner</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.7</span><span>· 5,600 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">25 lessons · 6 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹999</span><span class="course-price-orig">₹1,999</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-wrap" data-cat="cyber">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#dc2626,#ef4444);">💻<span class="badge badge-orange cat-badge">Cybersecurity</span></div>
+          <div class="course-body">
+            <div class="course-title">CEH Certified Ethical Hacker</div>
+            <div class="course-instructor">👤 Rohit Verma &nbsp;|&nbsp; <span class="badge badge-blue">Intermediate</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.8</span><span>· 820 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">55 lessons · 14 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹4,499</span><span class="course-price-orig">₹8,999</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-wrap" data-cat="pm">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6);">👑<span class="badge badge-blue cat-badge">Project Mgmt</span></div>
+          <div class="course-body">
+            <div class="course-title">PRINCE2 Foundation Certification</div>
+            <div class="course-instructor">👤 Nisha Agarwal &nbsp;|&nbsp; <span class="badge badge-green">Beginner</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.6</span><span>· 1,100 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">35 lessons · 9 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹3,299</span><span class="course-price-orig">₹6,599</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-wrap" data-cat="cloud">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#2563eb,#60a5fa);">🔧<span class="badge badge-blue cat-badge">Cloud</span></div>
+          <div class="course-body">
+            <div class="course-title">Google Associate Cloud Engineer</div>
+            <div class="course-instructor">👤 Sneha Kapoor &nbsp;|&nbsp; <span class="badge badge-blue">Intermediate</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.7</span><span>· 634 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">50 lessons · 13 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹3,199</span><span class="course-price-orig">₹6,399</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-wrap" data-cat="data">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#0891b2,#06b6d4);">📊<span class="badge badge-blue cat-badge">Data Science</span></div>
+          <div class="course-body">
+            <div class="course-title">Data Science with Python Certification</div>
+            <div class="course-instructor">👤 Anjali Mehta &nbsp;|&nbsp; <span class="badge badge-green">Beginner</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.8</span><span>· 2,800 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">65 lessons · 16 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹2,499</span><span class="course-price-orig">₹4,999</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-wrap" data-cat="cloud">
+        <div class="course-card" style="height:100%;">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#0369a1,#0ea5e9);">🪟<span class="badge badge-blue cat-badge">Cloud</span></div>
+          <div class="course-body">
+            <div class="course-title">Microsoft AZ-104 Azure Administrator</div>
+            <div class="course-instructor">👤 Vikram Singh &nbsp;|&nbsp; <span class="badge badge-blue">Intermediate</span></div>
+            <div class="course-meta"><span class="course-stars">★ 4.6</span><span>· 490 students</span></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">48 lessons · 12 hrs</div>
+          </div>
+          <div class="course-footer">
+            <div><span class="course-price">₹3,799</span><span class="course-price-orig">₹7,599</span></div>
+            <a href="course-detail.html" class="btn-secondary" style="padding:7px 14px;font-size:0.8rem;">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /courses-grid -->
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">certifiedNova 🎓</div>
+      <p>Your trusted platform for exam certification preparation.</p>
+    </div>
+    <div class="footer-col"><h4>Courses</h4><ul><li><a href="courses.html">All Courses</a></li><li><a href="courses.html">Cloud Computing</a></li><li><a href="courses.html">Cybersecurity</a></li><li><a href="courses.html">Project Management</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li>📧 hello@certifiedNova.in</li><li>📞 +91 98765 43210</li><li>🏢 Mumbai, India</li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>© 2024 certifiedNova. All rights reserved.</p></div></div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
